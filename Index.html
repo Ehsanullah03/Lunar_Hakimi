@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunar Eclipse - Ehsanullah Hakimi</title>
+<style>
+  /* BODY AND BACKGROUND */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    background: linear-gradient(to bottom, #0a0a12 0%, #020214 100%);
+    height: 100%;
+  }
+  /* NATURAL STARRY BACKGROUND */
+  #stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    z-index: -1;
+  }
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { 0% {opacity:0.2;} 100% {opacity:1;} }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 50px 15px 80px 15px;
+    position: relative;
+  }
+  header h1 {
+    font-size: 3em;
+    margin: 10px 0 5px;
+  }
+  header p {
+    font-size: 1.2em;
+    opacity: 0.8;
+  }
+
+  /* MOON ANIMATION USING CANVAS */
+  #moonCanvas {
+    display: block;
+    margin: 0 auto;
+    background: transparent;
+  }
+
+  /* NEON COUNTDOWN CLOCK */
+  .countdown {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2.5em;
+    color: #fff;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 20px 40px;
+    margin: 20px auto;
+    display: inline-block;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #fff, 0 0 15px #0ff, 0 0 30px #0ff;
+  }
+
+  /* SECTIONS */
+  section {
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 850px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    animation: fadeInUp 1.5s ease forwards;
+  }
+  section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em;
+  }
+  ul { padding-left: 25px; line-height: 1.8; }
+
+  /* SHARE BUTTONS */
+  .share { text-align:center; margin:30px 0; }
+  .share button {
+    background: linear-gradient(45deg, #3498db, #2ecc71);
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .share button:hover { transform: scale(1.1); }
+
+  footer { margin:50px 0 30px; font-size:0.9em; color:#bbb; text-align:center; }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp { 0% {opacity:0; transform:translateY(30px);} 100% {opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div id="stars"></div>
+
+<header>
+  <canvas id="moonCanvas" width="200" height="200"></canvas>
+  <h1>🌕 Lunar Eclipse Tonight</h1>
+  <p>By <strong>Ehsanullah Hakimi</strong></p>
+  <div id="countdown" class="countdown">Loading...</div>
+  <div>
+    <label for="language">🌐 Translate: </label>
+    <select id="language">
+      <option value="en">English</option>
+      <option value="fa">Dari</option>
+      <option value="ps">Pashto</option>
+    </select>
+  </div>
+</header>
+
+<section class="timeline">
+  <h2 data-en="🕒 Eclipse Timeline" data-fa="🕒 جدول کسوف" data-ps="🕒 د كسوف مهال ویش">🕒 Eclipse Timeline</h2>
+  <ul id="timeline-list">
+    <li data-en="Penumbral Eclipse Begins: 21:00" data-fa="شروع کسوف نیم‌سایه: ۲۱:۰۰" data-ps="د نیمه سیوري کسوف پیل: ۲۱:۰۰">Penumbral Eclipse Begins: 21:00</li>
+    <li data-en="Partial Eclipse Begins: 22:10" data-fa="شروع کسوف جزئی: ۲۲:۱۰" data-ps="د جزوي كسوف پیل: ۲۲:۱۰">Partial Eclipse Begins: 22:10</li>
+    <li data-en="Total Eclipse Begins: 23:30" data-fa="شروع کسوف کلی: ۲۳:۳۰" data-ps="د بشپړ كسوف پیل: ۲۳:۳۰">Total Eclipse Begins: 23:30</li>
+    <li data-en="Maximum Eclipse: 00:15" data-fa="حداکثر کسوف: ۰۰:۱۵" data-ps="د كسوف اعظمي وخت: ۰۰:۱۵">Maximum Eclipse: 00:15</li>
+    <li data-en="Total Eclipse Ends: 01:00" data-fa="پای کسوف کلی: ۰۱:۰۰" data-ps="د بشپړ كسوف پای: ۰۱:۰۰">Total Eclipse Ends: 01:00</li>
+    <li data-en="Partial Eclipse Ends: 02:20" data-fa="پای کسوف جزئی: ۰۲:۲۰" data-ps="د جزوي كسوف پای: ۰۲:۲۰">Partial Eclipse Ends: 02:20</li>
+    <li data-en="Penumbral Eclipse Ends: 03:30" data-fa="پای کسوف نیم‌سایه: ۰۳:۳۰" data-ps="د نیمه سیوري كسوف پای: ۰۳:۳۰">Penumbral Eclipse Ends: 03:30</li>
+  </ul>
+</section>
+
+<section class="facts">
+  <h2 data-en="🌌 Lunar Facts" data-fa="🌌 حقایق ماه" data-ps="🌌 د سپوږمۍ حقیقتونه">🌌 Lunar Facts</h2>
+  <ul id="facts-list">
+    <li data-en="Blood moon appears red due to Earth's atmosphere scattering sunlight." data-fa="ماه خونین قرمز به دلیل پراکندگی نور خورشید در جو زمین است." data-ps="د وینې سپوږمۍ د ځمکې د فضا له امله سور ښکاري.">Blood moon appears red due to Earth's atmosphere scattering sunlight.</li>
+    <li data-en="Lunar eclipses occur 2-4 times per year." data-fa="کسوف ماهیانه ۲-۴ بار در سال رخ می‌دهد." data-ps="د سپوږمۍ كسوف په کال کې ۲-۴ ځله رامنځ ته کېږي.">Lunar eclipses occur 2-4 times per year.</li>
+  </ul>
+</section>
+
+<section class="significance">
+  <h2 data-en="🌍 Cultural & Scientific Significance" data-fa="🌍 اهمیت علمی و فرهنگی" data-ps="🌍 کلتوري او علمي اهمیت">🌍 Cultural & Scientific Significance</h2>
+  <p data-en="Throughout history, lunar eclipses have inspired myths, science discoveries, and cultural celebrations." 
+     data-fa="در طول تاریخ، کسوف‌ها الهام‌بخش افسانه‌ها، کشفیات علمی و جشن‌های فرهنگی بوده‌اند." 
+     data-ps="د تاریخي په اوږدو کې، د سپوږمۍ كسوف د اساطیر، علمي کشفیاتو او کلتوري جشنونو الهام ګرځیدلی.">
+    Throughout history, lunar eclipses have inspired myths, science discoveries, and cultural celebrations.
+  </p>
+</section>
+
+<div class="share">
+  <h2 data-en="🔗 Share This" data-fa="🔗 به اشتراک بگذارید" data-ps="🔗 شریکه کړئ">🔗 Share This</h2>
+  <button onclick="share('whatsapp')">WhatsApp</button>
+  <button onclick="share('facebook')">Facebook</button>
+  <button onclick="share('twitter')">Twitter</button>
+  <button onclick="share('telegram')">Telegram</button>
+</div>
+
+<footer>
+  © 2025 Created by Ehsanullah Hakimi
+</footer>
+
+<script>
+  // STARS
+  const starsDiv=document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=Math.random()*100+'%';
+    star.style.top=Math.random()*100+'%';
+    star.style.width=Math.random()*2+1+'px';
+    star.style.height=star.style.width;
+    star.style.opacity=Math.random();
+    starsDiv.appendChild(star);
+  }
+
+  // MOON CANVAS ANIMATION
+  const canvas=document.getElementById('moonCanvas');
+  const ctx=canvas.getContext('2d');
+  let phase=0;
+  function drawMoon(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const radius=90;
+    // Full moon
+    ctx.beginPath();
+    ctx.arc(100,100,radius,0,Math.PI*2);
+    ctx.fillStyle='#fff';
+    ctx.fill();
+    // Eclipse overlay
+    ctx.beginPath();
+    ctx.arc(100+phase,100,radius,0,Math.PI*2);
+    ctx.fillStyle='rgba(2,6,12,0.9)';
+    ctx.fill();
+    phase+=0.5;
+    if(phase>180) phase=-180;
+    requestAnimationFrame(drawMoon);
+  }
+  drawMoon();
+
+  // COUNTDOWN
+  const eclipseTime=new Date("Sep 7, 2025 21:00:00").getTime();
+  const countdown=document.getElementById("countdown");
+  setInterval(()=>{
+    const now=new Date().getTime();
+    const diff=eclipseTime-now;
+    if(diff<0){countdown.innerHTML="🌕 Eclipse Started!"; return;}
+    const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((diff%(1000*60*60))/(1000*60));
+    const s=Math.floor((diff%(1000*60))/1000);
+    countdown.innerHTML=`${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  },1000);
+
+  // SOCIAL SHARE
+  function share(platform){
+    const url=window.location.href;
+    const text="Check out tonight's lunar eclipse by Ehsanullah Hakimi!";
+    let shareURL="";
+    if(platform=="whatsapp") shareURL=`https://wa.me/93744080222?text=${encodeURIComponent(text+" "+url)}`;
+    else if(platform=="facebook") shareURL=`https://www.facebook.com/EhsanullahHakimi`;
+    else if(platform=="twitter") shareURL=`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    else if(platform=="telegram") shareURL=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+    window.open(shareURL,"_blank");
+  }
+
+  // TRANSLATION
+  const languageSelect=document.getElementById('language');
+  languageSelect.addEventListener('change',()=>{
+    const lang=languageSelect.value;
+    document.querySelectorAll('[data-en],[data-fa],[data-ps]').forEach(el=>{
+      if(el.dataset[lang]) el.textContent=el.dataset[lang];
+    });
+  });
+</script>
+
+</body>
+</html>
